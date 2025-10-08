@@ -243,11 +243,11 @@ const Dashboard = () => {
               className="space-y-4"
             >
               <div className="flex items-center justify-between">
-                <h3 className="text-xl font-bold">Made for you</h3>
-                <Button variant="ghost" size="sm">View all</Button>
+                <h3 className="text-lg sm:text-xl font-bold">Made for you</h3>
+                <Button variant="ghost" size="sm" className="text-sm">View all</Button>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                 {recommendedPlaylists.map((playlist, index) => (
                   <motion.div
                     key={playlist.id}
