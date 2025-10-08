@@ -38,28 +38,28 @@ const Search = () => {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="max-w-4xl mx-auto space-y-8"
+            className="max-w-4xl mx-auto space-y-6 sm:space-y-8"
           >
-            <div className="text-center space-y-4">
-              <h1 className="text-4xl font-bold bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent">
+            <div className="text-center space-y-3 sm:space-y-4">
+              <h1 className="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent">
                 Search Music
               </h1>
-              <p className="text-muted-foreground text-lg">
+              <p className="text-muted-foreground text-base sm:text-lg">
                 Discover your next favorite song
               </p>
             </div>
 
             {/* Search Input */}
             <div className="relative max-w-2xl mx-auto">
-              <SearchIcon className="absolute left-4 top-1/2 transform -translate-y-1/2 text-muted-foreground w-5 h-5" />
+              <SearchIcon className="absolute left-4 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4 sm:w-5 sm:h-5" />
               <Input
-                placeholder="Search for songs, artists, albums, or playlists..."
+                placeholder="Search for songs, artists, albums..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-12 pr-12 h-14 text-lg bg-background/50 border-0 rounded-full shadow-lg"
+                className="pl-12 pr-12 h-12 sm:h-14 text-base sm:text-lg bg-background/50 border-0 rounded-full shadow-lg"
               />
-              <Button size="sm" className="absolute right-2 top-2 rounded-full">
-                <Mic className="w-4 h-4" />
+              <Button size="sm" className="absolute right-2 top-2 sm:top-2 rounded-full w-8 h-8 sm:w-10 sm:h-10">
+                <Mic className="w-3 h-3 sm:w-4 sm:h-4" />
               </Button>
             </div>
 
