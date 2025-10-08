@@ -287,31 +287,31 @@ const Dashboard = () => {
               transition={{ delay: 0.3 }}
               className="space-y-4"
             >
-              <h3 className="text-xl font-bold">Recently played</h3>
+              <h3 className="text-lg sm:text-xl font-bold">Recently played</h3>
 
               <Card>
                 <CardContent className="p-0">
                   {demoRecentTracks.map((track, index) => (
                     <div key={track.id}>
-                      <div className="flex items-center space-x-4 p-4 hover:bg-accent/50 cursor-pointer group">
+                      <div className="flex items-center space-x-3 sm:space-x-4 p-3 sm:p-4 hover:bg-accent/50 active:bg-accent/70 cursor-pointer group">
                         <img
                           src={track.image_url}
                           alt={track.name}
-                          className="w-12 h-12 rounded-md"
+                          className="w-10 h-10 sm:w-12 sm:h-12 rounded-md flex-shrink-0"
                         />
-                        <div className="flex-1">
-                          <h4 className="font-medium">{track.name}</h4>
-                          <p className="text-sm text-muted-foreground">{track.artist}</p>
+                        <div className="flex-1 min-w-0">
+                          <h4 className="font-medium text-sm sm:text-base truncate">{track.name}</h4>
+                          <p className="text-xs sm:text-sm text-muted-foreground truncate">{track.artist}</p>
                         </div>
-                        <div className="text-sm text-muted-foreground">
+                        <div className="text-xs sm:text-sm text-muted-foreground hidden sm:block">
                           {track.duration}
                         </div>
                         <Button
                           size="sm"
                           variant="ghost"
-                          className="opacity-0 group-hover:opacity-100 transition-opacity"
+                          className="opacity-0 group-hover:opacity-100 sm:opacity-100 transition-opacity w-8 h-8 sm:w-10 sm:h-10"
                         >
-                          <Play className="w-4 h-4" />
+                          <Play className="w-3 h-3 sm:w-4 sm:h-4" />
                         </Button>
                       </div>
                       {index < demoRecentTracks.length - 1 && <Separator />}
@@ -322,17 +322,22 @@ const Dashboard = () => {
             </motion.div>
           </main>
 
-          {/* Right Sidebar - Now Playing */}
-          {currentTrack && <NowPlaying track={currentTrack} />}
+          {/* Right Sidebar - Now Playing - Desktop Only */}
+          {currentTrack && !isMobile && <NowPlaying track={currentTrack} />}
         </div>
 
-        {/* Bottom Music Player */}
-        <MusicPlayer 
-          currentTrack={currentTrack}
-          isPlaying={isPlaying}
-          onPlayPause={() => setIsPlaying(!isPlaying)}
-        />
+        {/* Bottom Music Player - Desktop */}
+        <div className="hidden md:block">
+          <MusicPlayer 
+            currentTrack={currentTrack}
+            isPlaying={isPlaying}
+            onPlayPause={() => setIsPlaying(!isPlaying)}
+          />
+        </div>
       </div>
+
+      {/* Mobile Bottom Navigation */}
+      {isMobile && <MobileBottomNav currentTrack={currentTrack} isPlaying={isPlaying} onPlayPause={() => setIsPlaying(!isPlaying)} />}
     </div>
   );
 };
