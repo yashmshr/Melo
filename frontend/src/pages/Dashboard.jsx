@@ -206,31 +206,31 @@ const Dashboard = () => {
               transition={{ delay: 0.1 }}
               className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"
             >
-              <Card className="bg-gradient-to-br from-purple-500 to-pink-600 border-0 text-white cursor-pointer hover:scale-105 transition-transform">
-                <CardContent className="p-4 flex items-center space-x-3">
-                  <Heart className="w-6 h-6" />
-                  <span className="font-semibold">Liked Songs</span>
+              <Card className="bg-gradient-to-br from-purple-500 to-pink-600 border-0 text-white cursor-pointer hover:scale-105 active:scale-95 transition-transform">
+                <CardContent className="p-3 sm:p-4 flex flex-col sm:flex-row items-center space-y-2 sm:space-y-0 sm:space-x-3 text-center sm:text-left">
+                  <Heart className="w-5 h-5 sm:w-6 sm:h-6 flex-shrink-0" />
+                  <span className="font-semibold text-sm sm:text-base">Liked Songs</span>
                 </CardContent>
               </Card>
               
-              <Card className="bg-gradient-to-br from-blue-500 to-cyan-600 border-0 text-white cursor-pointer hover:scale-105 transition-transform">
-                <CardContent className="p-4 flex items-center space-x-3">
-                  <Download className="w-6 h-6" />
-                  <span className="font-semibold">Downloaded</span>
+              <Card className="bg-gradient-to-br from-blue-500 to-cyan-600 border-0 text-white cursor-pointer hover:scale-105 active:scale-95 transition-transform">
+                <CardContent className="p-3 sm:p-4 flex flex-col sm:flex-row items-center space-y-2 sm:space-y-0 sm:space-x-3 text-center sm:text-left">
+                  <Download className="w-5 h-5 sm:w-6 sm:h-6 flex-shrink-0" />
+                  <span className="font-semibold text-sm sm:text-base">Downloaded</span>
                 </CardContent>
               </Card>
 
-              <Card className="bg-gradient-to-br from-green-500 to-emerald-600 border-0 text-white cursor-pointer hover:scale-105 transition-transform">
-                <CardContent className="p-4 flex items-center space-x-3">
-                  <Plus className="w-6 h-6" />
-                  <span className="font-semibold">Create Playlist</span>
+              <Card className="bg-gradient-to-br from-green-500 to-emerald-600 border-0 text-white cursor-pointer hover:scale-105 active:scale-95 transition-transform">
+                <CardContent className="p-3 sm:p-4 flex flex-col sm:flex-row items-center space-y-2 sm:space-y-0 sm:space-x-3 text-center sm:text-left">
+                  <Plus className="w-5 h-5 sm:w-6 sm:h-6 flex-shrink-0" />
+                  <span className="font-semibold text-sm sm:text-base">Create Playlist</span>
                 </CardContent>
               </Card>
 
-              <Card className="bg-gradient-to-br from-orange-500 to-red-600 border-0 text-white cursor-pointer hover:scale-105 transition-transform">
-                <CardContent className="p-4 flex items-center space-x-3">
-                  <Compass className="w-6 h-6" />
-                  <span className="font-semibold">Discover</span>
+              <Card className="bg-gradient-to-br from-orange-500 to-red-600 border-0 text-white cursor-pointer hover:scale-105 active:scale-95 transition-transform">
+                <CardContent className="p-3 sm:p-4 flex flex-col sm:flex-row items-center space-y-2 sm:space-y-0 sm:space-x-3 text-center sm:text-left">
+                  <Compass className="w-5 h-5 sm:w-6 sm:h-6 flex-shrink-0" />
+                  <span className="font-semibold text-sm sm:text-base">Discover</span>
                 </CardContent>
               </Card>
             </motion.div>
