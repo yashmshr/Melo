@@ -184,17 +184,17 @@ const Dashboard = () => {
         {/* Main Content Area */}
         <div className="flex-1 flex overflow-hidden">
           {/* Content */}
-          <main className="flex-1 overflow-auto p-6 space-y-8">
+          <main className="flex-1 overflow-auto p-4 sm:p-6 space-y-6 sm:space-y-8 pb-24 md:pb-6">
             {/* Welcome Section */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="space-y-4"
+              className="space-y-2 sm:space-y-4"
             >
-              <h2 className="text-3xl font-bold text-foreground">
+              <h2 className="text-2xl sm:text-3xl font-bold text-foreground">
                 Good afternoon! 🎵
               </h2>
-              <p className="text-muted-foreground text-lg">
+              <p className="text-muted-foreground text-base sm:text-lg">
                 Discover your perfect soundtrack for today
               </p>
             </motion.div>
@@ -204,7 +204,7 @@ const Dashboard = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
-              className="grid grid-cols-2 md:grid-cols-4 gap-4"
+              className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"
             >
               <Card className="bg-gradient-to-br from-purple-500 to-pink-600 border-0 text-white cursor-pointer hover:scale-105 transition-transform">
                 <CardContent className="p-4 flex items-center space-x-3">
