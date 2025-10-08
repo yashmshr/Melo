@@ -42,6 +42,8 @@ const Dashboard = () => {
   const [isPlaying, setIsPlaying] = useState(false);
   const [recentTracks, setRecentTracks] = useState([]);
   const [recommendedPlaylists, setRecommendedPlaylists] = useState([]);
+  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
 
   // Demo data - will be replaced with real API calls
   const demoTrack = {
