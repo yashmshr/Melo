@@ -98,19 +98,19 @@ const MusicPlayer = ({ currentTrack, isPlaying, onPlayPause }) => {
     <motion.div
       initial={{ y: 100, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      className="bg-background/95 backdrop-blur-md border-t px-4 py-3"
+      className="bg-background/95 backdrop-blur-md border-t px-3 sm:px-4 py-3"
     >
       <div className="flex items-center justify-between max-w-screen-xl mx-auto">
         {/* Track Info */}
-        <div className="flex items-center space-x-4 flex-1 min-w-0">
+        <div className="flex items-center space-x-3 sm:space-x-4 flex-1 min-w-0">
           <img
             src={currentTrack.image_url || "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=60&h=60&fit=crop"}
             alt={currentTrack.name}
-            className="w-14 h-14 rounded-md object-cover"
+            className="w-12 h-12 sm:w-14 sm:h-14 rounded-md object-cover"
           />
           <div className="min-w-0 flex-1">
-            <h4 className="font-medium truncate">{currentTrack.name}</h4>
-            <p className="text-sm text-muted-foreground truncate">
+            <h4 className="font-medium truncate text-sm sm:text-base">{currentTrack.name}</h4>
+            <p className="text-xs sm:text-sm text-muted-foreground truncate">
               {currentTrack.artist}
             </p>
           </div>
@@ -118,9 +118,9 @@ const MusicPlayer = ({ currentTrack, isPlaying, onPlayPause }) => {
             variant="ghost"
             size="sm"
             onClick={() => setIsLiked(!isLiked)}
-            className={isLiked ? "text-red-500" : "text-muted-foreground"}
+            className={`${isLiked ? "text-red-500" : "text-muted-foreground"} w-8 h-8 sm:w-10 sm:h-10`}
           >
-            <Heart className={`w-4 h-4 ${isLiked ? "fill-current" : ""}`} />
+            <Heart className={`w-3 h-3 sm:w-4 sm:h-4 ${isLiked ? "fill-current" : ""}`} />
           </Button>
         </div>
 
