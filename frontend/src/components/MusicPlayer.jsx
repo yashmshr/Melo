@@ -187,20 +187,21 @@ const MusicPlayer = ({ currentTrack, isPlaying, onPlayPause }) => {
         </div>
 
         {/* Volume and Controls */}
-        <div className="flex items-center space-x-4 flex-1 justify-end">
-          <Button variant="ghost" size="sm">
+        <div className="flex items-center space-x-2 sm:space-x-4 flex-1 justify-end">
+          <Button variant="ghost" size="sm" className="w-8 h-8 sm:w-9 sm:h-9 hidden sm:flex">
             <MoreHorizontal className="w-4 h-4" />
           </Button>
           
-          <Button variant="ghost" size="sm">
+          <Button variant="ghost" size="sm" className="w-8 h-8 sm:w-9 sm:h-9 hidden lg:flex">
             <Maximize2 className="w-4 h-4" />
           </Button>
 
-          <div className="flex items-center space-x-2">
+          <div className="items-center space-x-2 hidden lg:flex">
             <Button
               variant="ghost"
               size="sm"
               onClick={() => setIsMuted(!isMuted)}
+              className="w-8 h-8"
             >
               {isMuted || volume[0] === 0 ? (
                 <VolumeX className="w-4 h-4" />
@@ -208,7 +209,7 @@ const MusicPlayer = ({ currentTrack, isPlaying, onPlayPause }) => {
                 <Volume2 className="w-4 h-4" />
               )}
             </Button>
-            <div className="w-24">
+            <div className="w-20 xl:w-24">
               <Slider
                 value={isMuted ? [0] : volume}
                 onValueChange={(value) => {
