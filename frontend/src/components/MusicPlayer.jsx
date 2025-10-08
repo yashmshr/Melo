@@ -125,50 +125,50 @@ const MusicPlayer = ({ currentTrack, isPlaying, onPlayPause }) => {
         </div>
 
         {/* Player Controls */}
-        <div className="flex-1 max-w-md mx-8">
-          <div className="flex items-center justify-center space-x-4 mb-2">
+        <div className="flex-1 max-w-sm sm:max-w-md mx-4 sm:mx-8">
+          <div className="flex items-center justify-center space-x-2 sm:space-x-4 mb-2">
             <Button
               variant="ghost"
               size="sm"
               onClick={() => setIsShuffled(!isShuffled)}
-              className={isShuffled ? "text-primary" : "text-muted-foreground"}
+              className={`${isShuffled ? "text-primary" : "text-muted-foreground"} w-7 h-7 sm:w-8 sm:h-8 hidden sm:flex`}
             >
-              <Shuffle className="w-4 h-4" />
+              <Shuffle className="w-3 h-3 sm:w-4 sm:h-4" />
             </Button>
 
-            <Button variant="ghost" size="sm">
-              <SkipBack className="w-5 h-5" />
+            <Button variant="ghost" size="sm" className="w-8 h-8 sm:w-9 sm:h-9">
+              <SkipBack className="w-4 h-4 sm:w-5 sm:h-5" />
             </Button>
 
             <Button
               onClick={onPlayPause}
               size="sm"
-              className="rounded-full w-10 h-10 bg-primary hover:bg-primary/90"
+              className="rounded-full w-9 h-9 sm:w-10 sm:h-10 bg-primary hover:bg-primary/90"
             >
               {isPlaying ? (
-                <Pause className="w-5 h-5 text-primary-foreground" />
+                <Pause className="w-4 h-4 sm:w-5 sm:h-5 text-primary-foreground" />
               ) : (
-                <Play className="w-5 h-5 text-primary-foreground ml-0.5" />
+                <Play className="w-4 h-4 sm:w-5 sm:h-5 text-primary-foreground ml-0.5" />
               )}
             </Button>
 
-            <Button variant="ghost" size="sm">
-              <SkipForward className="w-5 h-5" />
+            <Button variant="ghost" size="sm" className="w-8 h-8 sm:w-9 sm:h-9">
+              <SkipForward className="w-4 h-4 sm:w-5 sm:h-5" />
             </Button>
 
             <Button
               variant="ghost"
               size="sm"
               onClick={toggleRepeat}
-              className={repeatMode !== "off" ? "text-primary" : "text-muted-foreground"}
+              className={`${repeatMode !== "off" ? "text-primary" : "text-muted-foreground"} w-7 h-7 sm:w-8 sm:h-8 hidden sm:flex`}
             >
               {getRepeatIcon()}
             </Button>
           </div>
 
           {/* Progress Bar */}
-          <div className="flex items-center space-x-3 text-xs text-muted-foreground">
-            <span className="w-10 text-right">
+          <div className="flex items-center space-x-2 sm:space-x-3 text-xs text-muted-foreground">
+            <span className="w-8 sm:w-10 text-right text-xs">
               {formatTime(currentTime)}
             </span>
             <div className="flex-1">
@@ -180,7 +180,7 @@ const MusicPlayer = ({ currentTrack, isPlaying, onPlayPause }) => {
                 className="cursor-pointer"
               />
             </div>
-            <span className="w-10">
+            <span className="w-8 sm:w-10 text-xs">
               {formatTime(duration || currentTrack.duration_ms / 1000)}
             </span>
           </div>
