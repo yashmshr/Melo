@@ -123,35 +123,58 @@ const Dashboard = () => {
   }, []);
 
   return (
-    <div className="flex h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
-      {/* Sidebar */}
-      <Sidebar />
+    <div className="flex h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 relative">
+      {/* Desktop Sidebar */}
+      <div className="hidden md:block">
+        <Sidebar />
+      </div>
+
+      {/* Mobile Sidebar Overlay */}
+      {isMobile && (
+        <MobileSidebar 
+          isOpen={isMobileSidebarOpen}
+          onClose={() => setIsMobileSidebarOpen(false)}
+        />
+      )}
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col overflow-hidden">
         {/* Header */}
-        <header className="bg-background/80 backdrop-blur-md border-b px-6 py-4">
+        <header className="bg-background/80 backdrop-blur-md border-b px-4 sm:px-6 py-3 sm:py-4">
           <div className="flex items-center justify-between">
             <motion.div
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="flex items-center space-x-4"
+              className="flex items-center space-x-3 sm:space-x-4"
             >
-              <Music className="w-8 h-8 text-purple-500" />
-              <h1 className="text-2xl font-bold bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent">
+              {isMobile && (
+                <Button 
+                  variant="ghost" 
+                  size="sm"
+                  onClick={() => setIsMobileSidebarOpen(true)}
+                  className="md:hidden"
+                >
+                  <Menu className="w-5 h-5" />
+                </Button>
+              )}
+              <Music className="w-6 h-6 sm:w-8 sm:h-8 text-purple-500" />
+              <h1 className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent">
                 Melo
               </h1>
             </motion.div>
 
-            <div className="flex items-center space-x-4">
-              <div className="relative">
+            <div className="flex items-center space-x-2 sm:space-x-4">
+              <div className="relative hidden sm:block">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
                 <Input 
                   placeholder="Search songs, artists, albums..."
-                  className="pl-10 w-80 bg-background/50"
+                  className="pl-10 w-60 lg:w-80 bg-background/50"
                 />
               </div>
-              <Button variant="outline" size="sm">
+              <Button variant="ghost" size="sm" className="sm:hidden">
+                <Search className="w-4 h-4" />
+              </Button>
+              <Button variant="outline" size="sm" className="hidden sm:flex">
                 <Settings className="w-4 h-4" />
               </Button>
             </div>
