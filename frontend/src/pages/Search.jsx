@@ -148,6 +148,9 @@ const Search = () => {
           </motion.div>
         </div>
       </div>
+
+      {/* Mobile Bottom Navigation */}
+      {isMobile && <MobileBottomNav />}
     </div>
   );
 };
