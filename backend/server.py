@@ -437,6 +437,9 @@ async def get_available_genres():
 # Include the router in the main app
 app.include_router(api_router)
 
+# Include the router in the main app
+app.include_router(api_router)
+
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
