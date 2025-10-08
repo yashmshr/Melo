@@ -255,24 +255,24 @@ const Dashboard = () => {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.1 * index }}
                   >
-                    <Card className="cursor-pointer hover:bg-accent/50 transition-colors group">
-                      <CardContent className="p-4">
+                    <Card className="cursor-pointer hover:bg-accent/50 active:scale-95 transition-all group">
+                      <CardContent className="p-3 sm:p-4">
                         <div className="relative">
                           <img
                             src={playlist.image}
                             alt={playlist.name}
-                            className="w-full h-48 object-cover rounded-md mb-4"
+                            className="w-full h-32 sm:h-48 object-cover rounded-md mb-3 sm:mb-4"
                           />
                           <Button
                             size="sm"
-                            className="absolute bottom-2 right-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity shadow-lg"
+                            className="absolute bottom-2 right-2 rounded-full opacity-0 group-hover:opacity-100 sm:opacity-100 transition-opacity shadow-lg w-8 h-8 sm:w-10 sm:h-10"
                           >
-                            <Play className="w-4 h-4" />
+                            <Play className="w-3 h-3 sm:w-4 sm:h-4" />
                           </Button>
                         </div>
-                        <h4 className="font-semibold mb-1">{playlist.name}</h4>
-                        <p className="text-sm text-muted-foreground mb-2">{playlist.description}</p>
-                        <Badge variant="secondary">{playlist.trackCount} tracks</Badge>
+                        <h4 className="font-semibold mb-1 text-sm sm:text-base line-clamp-1">{playlist.name}</h4>
+                        <p className="text-xs sm:text-sm text-muted-foreground mb-2 line-clamp-2">{playlist.description}</p>
+                        <Badge variant="secondary" className="text-xs">{playlist.trackCount} tracks</Badge>
                       </CardContent>
                     </Card>
                   </motion.div>
